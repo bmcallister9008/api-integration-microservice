@@ -54,3 +54,17 @@ Express
 Native Fetch API
 
 Open-Meteo API (external service)
+
+
+# API Integration Microservice
+
+Express-based microservice that integrates with a third-party REST API (Open-Meteo).
+Demonstrates input validation, timeouts, error handling, response normalization, and caching.
+
+## Run
+npm install
+npm run dev
+
+## Endpoints
+- GET /health
+- GET /weather?city=Pomona&state=CA

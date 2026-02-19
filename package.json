@@ -1,0 +1,26 @@
+{
+  "name": "api-integration-microservice",
+  "version": "1.0.0",
+  "description": "A lightweight backend service demonstrating integration with a third-party REST API. This project showcases structured API consumption, input validation, timeout handling, response normalization, and basic caching.",
+  "main": "index.js",
+  "type": "module",
+  "scripts": {
+    "dev": "node src/server.js",
+    "start": "node src/server.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bmcallister9008/api-integration-microservice.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bmcallister9008/api-integration-microservice/issues"
+  },
+  "homepage": "https://github.com/bmcallister9008/api-integration-microservice#readme",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
