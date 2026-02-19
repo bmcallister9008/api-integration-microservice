@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Weather Lookup</title>
+    <style>
+      body { font-family: system-ui, Arial; max-width: 700px; margin: 40px auto; padding: 0 16px; }
+      label { display: block; margin-top: 12px; }
+      input, select, button { font-size: 16px; padding: 10px; width: 100%; margin-top: 6px; }
+      button { cursor: pointer; margin-top: 16px; }
+      pre { background: #f6f6f6; padding: 12px; border-radius: 8px; overflow: auto; }
+      .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+      @media (max-width: 600px){ .row{ grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <h1>API Integration Microservice</h1>
+    <p>Select a city and state, then fetch current weather.</p>
+
+    <!-- Option A: Dropdown presets -->
+    <label for="preset">Preset city</label>
+    <select id="preset">
+      <option value="">-- choose one --</option>
+      <option value="Pomona|CA">Pomona, CA</option>
+      <option value="Los Angeles|CA">Los Angeles, CA</option>
+      <option value="San Diego|CA">San Diego, CA</option>
+      <option value="San Francisco|CA">San Francisco, CA</option>
+      <option value="Las Vegas|NV">Las Vegas, NV</option>
+      <option value="Phoenix|AZ">Phoenix, AZ</option>
+    </select>
+
+    <p style="margin: 14px 0; opacity: 0.8;">or enter your own:</p>
+
+    <!-- Option B: Manual inputs -->
+    <div class="row">
+      <div>
+        <label for="city">City</label>
+        <input id="city" placeholder="Pomona" />
+      </div>
+      <div>
+        <label for="state">State</label>
+        <input id="state" placeholder="CA" maxlength="2" />
+      </div>
+    </div>
+
+    <button id="go">Get Weather</button>
+
+    <h2>Result</h2>
+    <pre id="out">Choose a city to begin...</pre>
+
+    <script>
+      const preset = document.getElementById("preset");
+      const city = document.getElementById("city");
+      const state = document.getElementById("state");
+      const out = document.getElementById("out");
+      const btn = document.getElementById("go");
+
+      preset.addEventListener("change", () => {
+        if (!preset.value) return;
+        const [c, s] = preset.value.split("|");
+        city.value = c;
+        state.value = s;
+      });
+
+      async function getWeather() {
+        const c = city.value.trim();
+        const s = state.value.trim();
+        if (!c || !s) {
+          out.textContent = "Please provide both city and state.";
+          return;
+        }
+
+        out.textContent = "Loading...";
+
+        try {
+          const resp = await fetch(`/weather?city=${encodeURIComponent(c)}&state=${encodeURIComponent(s)}`);
+          const data = await resp.json();
+
+          if (!resp.ok) {
+            out.textContent = JSON.stringify(data, null, 2);
+            return;
+          }
+
+          out.textContent = JSON.stringify(data, null, 2);
+        } catch (e) {
+          out.textContent = "Network error: " + (e?.message || e);
+        }
+      }
+
+      btn.addEventListener("click", getWeather);
+    </script>
+  </body>
+</html>

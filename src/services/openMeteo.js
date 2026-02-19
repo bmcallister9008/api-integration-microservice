@@ -1,25 +1,30 @@
 import { fetchJson } from "../utils/http.js";
 
-export async function geocodeCityState(city, state) {
-  const q = encodeURIComponent(`${city}, ${state}`);
-  const url = `https://geocoding-api.open-meteo.com/v1/search?name=${q}&count=1&language=en&format=json`;
-  const data = await fetchJson(url);
 
-  const r = data?.results?.[0];
+export async function geocodeCityState(city, state) {
+  const q = encodeURIComponent(`${city}, ${state}, USA`);
+  const url = `https://nominatim.openstreetmap.org/search?q=${q}&format=json&limit=1`;
+
+  const data = await fetchJson(url, { timeoutMs: 8000 });
+
+  const r = data?.[0];
   if (!r) {
     const err = new Error("Location not found");
     err.status = 404;
+    err.upstream = data;
     throw err;
   }
 
   return {
-    name: r.name,
-    admin1: r.admin1,
-    country: r.country,
-    latitude: r.latitude,
-    longitude: r.longitude
+    name: city,
+    admin1: state,
+    country: "USA",
+    latitude: Number(r.lat),
+    longitude: Number(r.lon)
   };
 }
+
+
 
 export async function getCurrentWeather(lat, lon) {
   const url =
